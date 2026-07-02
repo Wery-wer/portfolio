@@ -60,7 +60,7 @@ export const PROJECTS = [
       "Flutter app that helps students discover budget-friendly traditional Indonesian recipes, with price filters and community ratings — built as a final college capstone project.",
     stack: ["Flutter", "Dart", "Firebase"],
     link: "https://github.com/Wery-wer/COOKOS_Mobile",
-    linkLabel: "github.com/Wery-wer/COOKOS_Mobile",
+    linkLabel: "COOKOS_Mobile",
     accent: "teal",
     image: "cookos.jpeg",
   },
