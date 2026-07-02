@@ -29,18 +29,17 @@ export default function ProjectCard({ project, delay = "" }) {
             </div>
           )}
 
-          {/* Tags */}
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
             {project.tag.split(" · ").map((t) => (
               <span
                 key={t}
-                className="rounded-full bg-bg/90 px-3 py-1 font-mono text-[11px] text-text backdrop-blur-sm"
+                className="rounded-full bg-neutral-400/80 px-3 py-1 font-mono text-[11px] text-white shadow-sm backdrop-blur-md"
               >
                 {t}
               </span>
             ))}
             {project.badge && (
-              <span className="rounded-full bg-bg/90 px-3 py-1 font-mono text-[11px] text-accent backdrop-blur-sm">
+              <span className="rounded-full bg-neutral-400/80 px-3 py-1 font-mono text-[11px] text-accent shadow-sm backdrop-blur-md">
                 HAKI ★
               </span>
             )}
