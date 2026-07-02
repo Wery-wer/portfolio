@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ────────────────────────────────────────────── */
+:root {
+  --bg:       #FAF9F6;
+  --surface:  #FFFFFF;
+  --surface2: #F1EFE9;
+  --line:     #E4E1D8;
+  --text:     #16181D;
+  --muted:    #5C6270;
+  --accent:   #E85D2F;
+  --accent2:  #0E8C7F;
+}
+
+.dark {
+  --bg:       #0B0E14;
+  --surface:  #141925;
+  --surface2: #1B2230;
+  --line:     #2A3142;
+  --text:     #E8EAED;
+  --muted:    #8A93A6;
+  --accent:   #FF7A45;
+  --accent2:  #5EEAD4;
+}
+
+/* ─── Base ─────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  overflow-y: overlay;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Custom Modern Floating Scrollbar ─────────────────────────── */
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--accent);
+}
+
+/* ─── Image zoom utility ─────────────────────────────────────────*/
+.image-zoom {
+  overflow: hidden;
+}
+.image-zoom img {
+  transition: transform 0.5s ease;
+}
+
+/* ─── Liquid Glass (iOS 26-style) ────────────────────────────────
+   Layers:
+   1. Semi-transparent tinted background
+   2. backdrop-filter: blur + saturate for the frosted refraction
+   3. inset box-shadow: top specular highlight (white shimmer)
+   4. Outer shadow for depth
+------------------------------------------------------------------*/
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(20px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .liquid-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.40),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Accent variant — keeps the orange/teal hue but adds the glass layer */
+.liquid-glass-accent {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.15),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* ─── Scroll-reveal animation ────────────────────────────────────*/
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Typing cursor blink ────────────────────────────────────────*/
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink {
+  display: inline-block;
+  width: 3px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.reveal-visible {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-delay-100 { animation-delay: 100ms; }
+.reveal-delay-200 { animation-delay: 200ms; }
+.reveal-delay-300 { animation-delay: 300ms; }
+.reveal-delay-400 { animation-delay: 400ms; }
+
+/* ─── Apple visionOS / iOS Modal Animations ──────────────────────*/
+@keyframes modalBackdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalBackdropFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalSpringPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) translateY(35px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.025) translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalSpringPopOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.82) translateY(25px);
+  }
+}
+
+.animate-backdrop-in {
+  animation: modalBackdropFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-out {
+  animation: modalBackdropFadeOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-pop-in {
+  animation: modalSpringPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-modal-pop-out {
+  animation: modalSpringPopOut 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
