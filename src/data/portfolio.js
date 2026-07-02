@@ -5,7 +5,7 @@
 
 export const PROFILE = {
   name: "Wery Holanta Mangera",
-  role: "Mobile & Fullstack Developer",
+  role: "Software Developer",
   tagline:
     "Engineering high-performance mobile & web solutions built for real business impact. Proven track record deploying scalable enterprise systems across 14 factories.",
   email: "weryholanta071@gmail.com",
@@ -14,7 +14,7 @@ export const PROFILE = {
   availability: "Open to new opportunities",
   photo: "/profile.jpeg",
   cv: "/CV_Wery_Holanta_Mangera.pdf",
-};
+}; 
 
 // Each entry maps to a simple-icons slug for the logo. Logos render via
 // a CDN so no binary assets need to ship with the project.
