@@ -43,7 +43,7 @@ export const PROJECTS = [
     tag: "Web · Data Platform",
     role: "Fullstack Developer",
     description:
-      "Dashboard for Bank Indonesia's Regional Department that brings inflation, food prices, supply balance, and an early warning system for price spikes into one view across 38 provinces.",
+      "Decision-support platform for Bank Indonesia that unifies food prices, supply balance, and inflation across 38 provinces, with an early warning system for price spikes and smart distribution-route recommendations. Launched at the KEKD meeting to strong positive feedback, including from the Governor of Bank Indonesia.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Python"],
     link: "https://inara-frontend-323844150783.asia-southeast2.run.app/",
     linkLabel: "Open dashboard",
@@ -132,9 +132,10 @@ export const EXPERIENCE = [
     period: "Aug 2026 — Present",
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Python", "Google Cloud"],
     points: [
-      "Built the Regional Inflation Dashboard, a web platform that consolidates food prices, supply balance, and inflation data across 38 provinces to support price-stability monitoring and policy decisions.",
-      "Developed an Early Warning System that flags price spikes for 10 strategic commodities, and a distribution-route recommender that pairs surplus and deficit regions for inter-regional cooperation (KAD).",
-      "Delivered end-to-end with Next.js, React, TypeScript, Express, PostgreSQL/PostGIS, and Python data pipelines on Google Cloud, including AI-assisted executive summaries and role-based access.",
+      "Built Bank Indonesia's Dashboard Inflasi Regional, unifying food prices, supply balance, and inflation data across 38 provinces into one decision-support view.",
+      "Developed an Early Warning System that flags price spikes on 10 strategic commodities, and a route recommender that pairs surplus and deficit regions for inter-regional cooperation (KAD).",
+      "Automated daily Python data pipelines into a single PostgreSQL source of truth, with AI-generated executive summaries for leadership.",
+      "Launched at the KEKD meeting at Bank Indonesia and well received, with especially positive responses from the Governor of Bank Indonesia.",
     ],
   },
   {
