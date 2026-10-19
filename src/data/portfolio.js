@@ -128,7 +128,7 @@ export const EXPERIENCE = [
     company: "Bank Indonesia — Regional Department",
     shortName: "Bank Indonesia",
     location: "Jakarta, Indonesia",
-    role: "Fullstack Developer",
+    role: "Data Analyst",
     period: "Aug 2026 — Present",
     stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Python", "Google Cloud"],
     points: [

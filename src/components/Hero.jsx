@@ -14,9 +14,8 @@ export default function Hero() {
     const mm = gsap.matchMedia(rootRef);
 
     mm.add(MOTION_OK, () => {
-      // Intro runs after the splash screen has faded out (~1.1s).
       gsap
-        .timeline({ delay: 1, defaults: { ease: "power3.out" } })
+        .timeline({ delay: 0.15, defaults: { ease: "power3.out" } })
         .from("[data-hero-badge]", { y: 16, opacity: 0, duration: 0.6 })
         .from("[data-hero-word]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, "-=0.3")
         .from("[data-hero-fade]", { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.5")

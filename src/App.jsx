@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useTheme } from "./hooks/useTheme";
 import Starfield from "./components/Starfield";
 import Nav from "./components/Nav";
@@ -10,7 +10,6 @@ import Work from "./components/Work";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import SplashScreen from "./components/SplashScreen";
 
 /**
  * Root application component.
@@ -18,7 +17,6 @@ import SplashScreen from "./components/SplashScreen";
  */
 export default function App() {
   const [theme, setTheme] = useTheme();
-  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
@@ -33,8 +31,6 @@ export default function App() {
         theme === "dark" ? "dark" : ""
       }`}
     >
-      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
-
       <Starfield />
       <ScrollProgress />
 

@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
  * Returns [theme, setTheme] where theme is "dark" | "light".
  */
 export function useTheme() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     const root = document.documentElement;
