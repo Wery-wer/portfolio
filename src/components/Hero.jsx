@@ -65,7 +65,7 @@ export default function Hero() {
           ))}
         </h1>
         <p data-hero-fade className="font-mono text-base text-accent md:text-lg">{PROFILE.role}</p>
-        <p data-hero-fade className="max-w-2xl text-[16.5px] leading-relaxed text-muted">{PROFILE.tagline}</p>
+        <p data-hero-fade className="max-w-2xl text-justify text-[16.5px] leading-relaxed text-muted">{PROFILE.tagline}</p>
 
         <div data-hero-fade className="flex flex-col gap-4 pt-2 sm:flex-row">
           <a

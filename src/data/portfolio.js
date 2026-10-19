@@ -7,7 +7,7 @@ export const PROFILE = {
   name: "Wery Holanta Mangera",
   role: "Software Developer",
   tagline:
-    "Engineering high-performance mobile & web solutions built for real business impact. Proven track record deploying scalable enterprise systems across 14 factories.",
+    "I build mobile and web systems that turn data into decisions, from enterprise platforms running across 14 factories to Bank Indonesia's Dashboard Inflasi Regional, launched at the KEKD meeting and well received by the Governor.",
   email: "weryholanta071@gmail.com",
   linkedin: "https://www.linkedin.com/in/weryholantamangera/",
   github: "https://github.com/Wery-wer",
