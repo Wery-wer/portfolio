@@ -37,6 +37,20 @@ export const STACK = [
 
 export const PROJECTS = [
   {
+    id: "inflasi-regional",
+    name: "Regional Inflation Dashboard",
+    period: "2026 · Bank Indonesia",
+    tag: "Web · Data Platform",
+    role: "Fullstack Developer",
+    description:
+      "Dashboard for Bank Indonesia's Regional Department that brings inflation, food prices, supply balance, and an early warning system for price spikes into one view across 38 provinces.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Python"],
+    link: "https://inara-frontend-323844150783.asia-southeast2.run.app/",
+    linkLabel: "Open dashboard",
+    accent: "teal",
+    image: "/bi-dashboard.jpg",
+  },
+  {
     id: "rasagram",
     name: "RasaGram",
     period: "2024",
@@ -62,7 +76,7 @@ export const PROJECTS = [
     link: "https://github.com/Wery-wer/COOKOS_Mobile",
     linkLabel: "COOKOS_Mobile",
     accent: "teal",
-    image: "cookos.jpeg",
+    image: "/cookos.jpeg",
   },
   {
     id: "ecommerce",
@@ -76,7 +90,7 @@ export const PROJECTS = [
     link: "https://github.com/Wery-wer/E-Commerce_Flutter",
     linkLabel: "E-Commerce_Flutter",
     accent: "orange",
-    image: "ecommerce.png",
+    image: "/ecommerce.png",
   },
   {
     id: "fsac",
@@ -90,7 +104,7 @@ export const PROJECTS = [
     link: "https://github.com/Dull04/Mr.Boss_FSAI",
     linkLabel: "Mr.Boss_FSAI",
     accent: "teal",
-    image: "mrboss.png",
+    image: "/mrboss.png",
   },
   {
     id: "yolov9",
@@ -105,16 +119,31 @@ export const PROJECTS = [
     linkLabel: "YOLOv9-Accident-Detection",
     accent: "yellow",
     badge: true,
-    image: "yolo.png",
+    image: "/yolo.png",
   },
 ];
 
 export const EXPERIENCE = [
   {
+    company: "Bank Indonesia — Regional Department",
+    shortName: "Bank Indonesia",
+    location: "Jakarta, Indonesia",
+    role: "Fullstack Developer",
+    period: "Aug 2026 — Present",
+    stack: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Python", "Google Cloud"],
+    points: [
+      "Built the Regional Inflation Dashboard, a web platform that consolidates food prices, supply balance, and inflation data across 38 provinces to support price-stability monitoring and policy decisions.",
+      "Developed an Early Warning System that flags price spikes for 10 strategic commodities, and a distribution-route recommender that pairs surplus and deficit regions for inter-regional cooperation (KAD).",
+      "Delivered end-to-end with Next.js, React, TypeScript, Express, PostgreSQL/PostGIS, and Python data pipelines on Google Cloud, including AI-assisted executive summaries and role-based access.",
+    ],
+  },
+  {
     company: "PT Kirana Megatara",
+    shortName: "PT Kirana Megatara",
     location: "Jakarta, Indonesia",
     role: "Fullstack Web Developer Intern",
     period: "Aug 2025 — Feb 2026",
+    stack: ["PHP", "AJAX", "SQL"],
     points: [
       "Enhanced the GENBA Audit Scoring module using PHP, AJAX, and SQL to support operations across 14 factories and the Head Office, ensuring high data accuracy for audit processes.",
       "Designed and developed a full-stack Asset Management module — AJAX backend, SQL database — to digitize inventory tracking and improve reporting efficiency for HO and factories.",
@@ -122,9 +151,11 @@ export const EXPERIENCE = [
   },
   {
     company: "Telkom Graha Merah Putih Bandung",
+    shortName: "Telkom Graha",
     location: "Bandung, Indonesia",
     role: "Front End Web Developer Intern",
     period: "Jul 2024 — Aug 2024",
+    stack: ["ReactJS", "HTML"],
     points: [
       "Improved and redesigned the user interface of FSAC, a web-based internal app for meeting room bookings.",
       "Developed responsive frontend components using ReactJS and HTML to enhance user experience.",
@@ -133,9 +164,11 @@ export const EXPERIENCE = [
   },
   {
     company: "Bangkit Academy by Google, Tokopedia, Gojek & Traveloka",
+    shortName: "Bangkit Academy",
     location: "Remote",
     role: "Mobile Developer Cohort",
     period: "Feb 2024 — Jun 2024",
+    stack: ["Kotlin", "Jetpack Compose"],
     points: [
       "Completed 8+ courses and 5 specializations across the mobile developer learning path.",
       "Contributed to building RasaGram, a front-end mobile application using Kotlin and Jetpack Compose.",
@@ -143,9 +176,11 @@ export const EXPERIENCE = [
   },
   {
     company: "PT Telkom Regional VI Kalimantan",
+    shortName: "Telkom Regional VI",
     location: "East Kalimantan, Indonesia",
     role: "IT Support Intern",
     period: "Jan 2020 — Mar 2020",
+    stack: ["Cisco", "LAN"],
     points: [
       "Designed network routing paths using Cisco networking tools.",
       "Troubleshot and repaired LAN network issues to ensure uninterrupted connectivity.",

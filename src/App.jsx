@@ -3,6 +3,7 @@ import { useTheme } from "./hooks/useTheme";
 import Starfield from "./components/Starfield";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import ScrollProgress from "./components/ScrollProgress";
 import StackSection from "./components/StackSection";
 import Quote from "./components/Quote";
 import Work from "./components/Work";
@@ -35,6 +36,7 @@ export default function App() {
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
 
       <Starfield />
+      <ScrollProgress />
 
       <div className="relative z-10">
         <Nav theme={theme} setTheme={setTheme} />

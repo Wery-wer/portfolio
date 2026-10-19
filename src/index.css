@@ -36,7 +36,13 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
+  /* `clip` (not `hidden`): hidden would make <body> a scroll container and break position: sticky */
+  overflow-x: clip;
+}
+
+/* Land section headings below the fixed 64px header on anchor jumps */
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
 /* ─── Custom Modern Floating Scrollbar ─────────────────────────── */
@@ -130,18 +136,6 @@ body {
   }
 }
 
-/* ─── Typing cursor blink ────────────────────────────────────────*/
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-.cursor-blink {
-  display: inline-block;
-  width: 3px;
-  vertical-align: middle;
-  animation: blink 1s step-end infinite;
-}
-
 .reveal-hidden {
   opacity: 0;
   transform: translateY(36px);
@@ -207,4 +201,67 @@ body {
 
 .animate-modal-pop-out {
   animation: modalSpringPopOut 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* ─── Hero scroll cue ────────────────────────────────────────────*/
+@keyframes scrollCue {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.scroll-cue-line {
+  animation: scrollCue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ─── Project stack (see Work.jsx: STICKY_TOP / STICKY_STEP) ─────
+   Cards only stick on desktop and when motion is allowed. Otherwise
+   they are a plain list with a gap.
+------------------------------------------------------------------*/
+.stack-item {
+  margin-bottom: 2rem;
+}
+.stack-item:last-child {
+  margin-bottom: 0;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .stack-item {
+    position: sticky;
+    top: var(--stack-top);
+    margin-bottom: 14vh;
+  }
+  .stack-item:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ─── Experience panels (theme-aware: all colours come from tokens) ─*/
+.exp-featured {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+/* Dim inactive panels only on large screens and when motion is allowed. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .exp-panel {
+    opacity: 0.45;
+    transition: opacity 0.4s ease;
+  }
+  .exp-panel[data-active="true"] {
+    opacity: 1;
+  }
+}
+/* ─── Reduced motion ─────────────────────────────────────────────
+   GSAP effects are gated in JS (see src/lib/gsap.js); this covers the CSS ones.
+------------------------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-visible,
+  .scroll-cue-line,
+  .animate-ping {
+    animation: none;
+  }
 }

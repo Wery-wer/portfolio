@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { PROFILE } from "../data/portfolio";
 import ThemeToggle from "./ThemeToggle";
+import { ScrollTrigger } from "../lib/gsap";
 
 const NAV_LINKS = [
   { href: "#top",        label: "Profile"    },
@@ -11,45 +12,41 @@ const NAV_LINKS = [
 
 /**
  * Fixed navigation bar with logo, nav links, CTA and theme toggle.
+ * Active link follows the section crossing 45% of the viewport; ScrollTrigger is used
+ * instead of offsetTop math so sticky/stacked sections cannot throw it off.
  */
 export default function Nav({ theme, setTheme }) {
   const [activeSection, setActiveSection] = useState("#top");
   const isScrollingRef = useRef(false);
   const timeoutRef = useRef(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isScrollingRef.current) return;
+  useLayoutEffect(() => {
+    const triggers = NAV_LINKS.map((link) => {
+      const el = document.getElementById(link.href.slice(1));
+      if (!el) return null;
+      return ScrollTrigger.create({
+        trigger: el,
+        start: "top 45%",
+        end: "bottom 45%",
+        onToggle: (self) => {
+          if (self.isActive && !isScrollingRef.current) setActiveSection(link.href);
+        },
+      });
+    });
 
-      const scrollPos = window.scrollY + 350;
-      let current = "#top";
+    // Near the very bottom of the page, highlight Contact.
+    triggers.push(
+      ScrollTrigger.create({
+        trigger: document.body,
+        start: "bottom-=120 bottom",
+        end: "bottom bottom",
+        onToggle: (self) => {
+          if (self.isActive && !isScrollingRef.current) setActiveSection("#contact");
+        },
+      })
+    );
 
-      for (const link of NAV_LINKS) {
-        const id = link.href.replace("#", "");
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            current = link.href;
-            break;
-          }
-        }
-      }
-
-      // If at very bottom of page, highlight contact
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
-        current = "#contact";
-      } else if (window.scrollY < 350) {
-        current = "#top";
-      }
-
-      setActiveSection(current);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => triggers.forEach((t) => t && t.kill());
   }, []);
 
   const handleNavClick = (e, href) => {
@@ -57,16 +54,17 @@ export default function Nav({ theme, setTheme }) {
     setActiveSection(href);
     isScrollingRef.current = true;
 
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => {
+    // Ignore intermediate sections while the smooth scroll runs.
+    const unlock = () => {
       isScrollingRef.current = false;
-    }, 800);
+      window.removeEventListener("scrollend", unlock);
+    };
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    window.addEventListener("scrollend", unlock, { once: true });
+    timeoutRef.current = setTimeout(unlock, 1500);
 
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    const el = document.getElementById(href.replace("#", ""));
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
