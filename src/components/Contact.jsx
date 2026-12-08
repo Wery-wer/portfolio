@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PROFILE } from "../data/portfolio";
 import { useInView } from "../hooks/useInView";
+import DownloadPdfButton from "./DownloadPdfButton";
 
 /**
  * Contact section — bold CTA with gradient glow, liquid-glass buttons, and interactive CV preview modal.
@@ -86,6 +87,11 @@ export default function Contact() {
                 View CV
                 <span className="text-accent opacity-0 transition-opacity group-hover:opacity-100">✦</span>
               </button>
+
+              <DownloadPdfButton
+                label="Portfolio PDF"
+                className="liquid-glass rounded-2xl px-8 py-4 font-mono text-[14px] font-semibold text-text transition-all duration-300 hover:scale-105 hover:text-accent hover:shadow-lg"
+              />
 
               <a
                 href={PROFILE.linkedin}

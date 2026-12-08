@@ -1,6 +1,7 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 import { PROFILE } from "../data/portfolio";
 import { gsap, MOTION_OK } from "../lib/gsap";
+import DownloadPdfButton from "./DownloadPdfButton";
 
 /**
  * Hero section. Name reveals word by word on load; on scroll the copy fades
@@ -80,6 +81,10 @@ export default function Hero() {
           >
             Get in touch
           </a>
+          <DownloadPdfButton
+            label="Download Portfolio PDF"
+            className="liquid-glass rounded-xl px-8 py-3.5 text-center font-mono text-[13px] text-text transition-all duration-300 hover:scale-[1.03] hover:text-accent"
+          />
         </div>
 
         <div data-hero-fade aria-hidden="true" className="hidden items-center gap-3 pt-6 md:flex">
