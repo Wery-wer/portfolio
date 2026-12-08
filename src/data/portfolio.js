@@ -12,8 +12,8 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/weryholantamangera/",
   github: "https://github.com/Wery-wer",
   availability: "Open to new opportunities",
-  photo: "/profile.jpeg",
-  cv: "/CV_Wery_Holanta_Mangera.pdf",
+  photo: `${import.meta.env.BASE_URL}profile.jpeg`,
+  cv: `${import.meta.env.BASE_URL}CV_Wery_Holanta_Mangera.pdf`,
 }; 
 
 // Each entry maps to a simple-icons slug for the logo. Logos render via
@@ -48,7 +48,7 @@ export const PROJECTS = [
     link: "https://inara-frontend-323844150783.asia-southeast2.run.app/",
     linkLabel: "Open dashboard",
     accent: "teal",
-    image: "/bi-dashboard.jpg",
+    image: `${import.meta.env.BASE_URL}bi-dashboard.jpg`,
   },
   {
     id: "rasagram",
@@ -62,7 +62,7 @@ export const PROJECTS = [
     link: "https://github.com/RasaGram/Android-Development",
     linkLabel: "RasaGram",
     accent: "orange",
-    image: "/rasagram.png",
+    image: `${import.meta.env.BASE_URL}rasagram.png`,
   },
   {
     id: "cookos",
@@ -76,7 +76,7 @@ export const PROJECTS = [
     link: "https://github.com/Wery-wer/COOKOS_Mobile",
     linkLabel: "COOKOS_Mobile",
     accent: "teal",
-    image: "/cookos.jpeg",
+    image: `${import.meta.env.BASE_URL}cookos.jpeg`,
   },
   {
     id: "ecommerce",
@@ -90,7 +90,7 @@ export const PROJECTS = [
     link: "https://github.com/Wery-wer/E-Commerce_Flutter",
     linkLabel: "E-Commerce_Flutter",
     accent: "orange",
-    image: "/ecommerce.png",
+    image: `${import.meta.env.BASE_URL}ecommerce.png`,
   },
   {
     id: "fsac",
@@ -104,7 +104,7 @@ export const PROJECTS = [
     link: "https://github.com/Dull04/Mr.Boss_FSAI",
     linkLabel: "Mr.Boss_FSAI",
     accent: "teal",
-    image: "/mrboss.png",
+    image: `${import.meta.env.BASE_URL}mrboss.png`,
   },
   {
     id: "yolov9",
@@ -119,7 +119,7 @@ export const PROJECTS = [
     linkLabel: "YOLOv9-Accident-Detection",
     accent: "yellow",
     badge: true,
-    image: "/yolo.png",
+    image: `${import.meta.env.BASE_URL}yolo.png`,
   },
 ];
 
